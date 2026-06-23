@@ -1,0 +1,129 @@
+################################################################################
+#
+# RevBayes: Ornstein-Uhlenbeck tree inference from continuous
+#           (ESM-2 marginal log-probability) character data
+#
+# NOTE: dnPhyloOrnsteinUhlenbeckREML in RevBayes 1.3.2 produces NaN
+# likelihoods for our data. As a workaround, we use BM with per-branch
+# rate scaling that approximates OU dynamics:
+#   effective_rate[branch_i] = sigma^2 * (1 - exp(-2*alpha*t_i)) / (2*alpha*t_i)
+# This captures the key OU feature: variance accumulates sub-linearly
+# with branch length (mean-reversion), unlike BM where it's linear.
+#
+# OU process parameters:
+#   sigma  -- diffusion rate (volatility)
+#   alpha  -- mean-reversion strength (selection)
+#
+# Arguments (set before sourcing):
+#   nexus_file  -- path to continuous character Nexus file
+#   tree_file   -- path to starting/reference tree (Newick)
+#   output_dir  -- path to output directory
+#   family_id   -- family identifier for file naming
+#
+################################################################################
+
+# ---- Read command line arguments ----
+if (!exists("nexus_file")) {
+    print("ERROR: nexus_file not defined.")
+    q()
+}
+if (!exists("output_dir")) {
+    output_dir <- "output"
+}
+if (!exists("family_id")) {
+    family_id <- "unknown"
+}
+
+print("mvOU (BM-approximation) tree inference")
+print("  nexus_file:")
+print(nexus_file)
+print("  output_dir:")
+print(output_dir)
+
+# ---- Initialize move and monitor vectors ----
+moves = VectorMoves()
+monitors = VectorMonitors()
+
+# ---- Read data ----
+data <- readContinuousCharacterData(nexus_file)
+n_taxa <- data.ntaxa()
+n_chars <- data.nchar()
+taxa <- data.taxa()
+
+print("  n_taxa:")
+print(n_taxa)
+print("  n_chars:")
+print(n_chars)
+
+# ---- Tree model ----
+topology ~ dnUniformTopology(taxa)
+
+n_branches <- 2 * n_taxa - 3
+for (i in 1:n_branches) {
+    br_lens[i] ~ dnExponential(10.0)
+    moves.append( mvScale(br_lens[i], lambda=0.2, tune=true, weight=1.0) )
+}
+
+psi := treeAssembly(topology, br_lens)
+
+moves.append( mvNNI(topology, weight=10.0) )
+moves.append( mvSPR(topology, weight=5.0) )
+
+# ---- OU-approximation parameters ----
+# Diffusion rate
+sigma ~ dnExponential(1.0)
+moves.append( mvScale(sigma, lambda=0.5, tune=true, weight=3.0) )
+
+# Mean-reversion strength (selection)
+# alpha > 0 means OU-like (sub-linear variance accumulation)
+# alpha -> 0 recovers BM
+alpha ~ dnExponential(1.0)
+moves.append( mvScale(alpha, lambda=0.5, tune=true, weight=3.0) )
+
+# ---- Per-branch rate scaling (OU approximation) ----
+# For an OU process, the variance over a branch of length t is:
+#   sigma^2 * (1 - exp(-2*alpha*t)) / (2*alpha)
+# For BM, the variance over a branch of length t is: sigma^2 * t
+# So the effective BM rate multiplier for an OU branch is:
+#   r = (1 - exp(-2*alpha*t)) / (2*alpha*t)
+# When alpha -> 0, r -> 1 (pure BM)
+# When alpha is large, r < 1 (mean-reversion dampens variance)
+for (i in 1:n_branches) {
+    branch_rate[i] := abs( (1.0 - exp(-2.0 * alpha * br_lens[i])) / (2.0 * alpha * br_lens[i]) )
+}
+
+# ---- Likelihood ----
+data_rlzn ~ dnPhyloBrownianREML(psi, branchRates=branch_rate, siteRates=sigma, nSites=n_chars)
+data_rlzn.clamp(data)
+
+# ---- Model ----
+my_model = model(psi)
+
+# ---- Monitors ----
+log_fn <- output_dir + "/" + family_id + "_mvOU.log"
+trees_fn <- output_dir + "/" + family_id + "_mvOU.trees"
+
+monitors.append( mnModel(filename=log_fn, printgen=100, separator=TAB) )
+monitors.append( mnFile(filename=trees_fn, printgen=100, psi) )
+monitors.append( mnScreen(printgen=1000, sigma, alpha) )
+
+# ---- MCMC ----
+my_mcmc = mcmc(my_model, monitors, moves, nruns=1)
+
+# OU needs longer burnin and more generations
+my_mcmc.burnin(generations=10000, tuningInterval=500)
+my_mcmc.run(generations=100000)
+
+# ---- Summary trees ----
+trace = readTreeTrace(trees_fn, treetype="non-clock")
+
+map_fn <- output_dir + "/" + family_id + "_mvOU_MAP.tre"
+map_tree = mapTree(trace=trace, file=map_fn)
+
+mcc_fn <- output_dir + "/" + family_id + "_mvOU_MCC.tre"
+mcc_tree = mccTree(trace=trace, file=mcc_fn)
+
+print("mvOU (BM-approx) inference complete for:")
+print(family_id)
+
+q()

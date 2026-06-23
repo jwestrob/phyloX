@@ -1,0 +1,119 @@
+################################################################################
+#
+# RevBayes: Brownian Motion with a gamma-distributed rate prior
+#
+# This model places a Gamma(alpha, alpha) prior on the BM rate sigma,
+# which captures rate uncertainty without the per-site category overhead.
+# It acts as a model-averaged version of BM+Gamma: the prior concentrates
+# sigma around its mean but allows for heavy-tailed rate variation.
+#
+# For comparison to the plain BM model (with Exponential(1) prior on sigma),
+# this model uses alpha_gamma to control rate dispersion.
+#
+# Arguments (set before sourcing):
+#   nexus_file  -- path to continuous character Nexus file
+#   tree_file   -- path to starting/reference tree (Newick)
+#   output_dir  -- path to output directory
+#   family_id   -- family identifier for file naming
+#
+################################################################################
+
+# ---- Read command line arguments ----
+if (!exists("nexus_file")) {
+    print("ERROR: nexus_file not defined.")
+    q()
+}
+if (!exists("output_dir")) {
+    output_dir <- "output"
+}
+if (!exists("family_id")) {
+    family_id <- "unknown"
+}
+
+print("mvBM + Gamma-rate tree inference")
+print("  nexus_file:")
+print(nexus_file)
+print("  output_dir:")
+print(output_dir)
+
+# ---- Initialize move and monitor vectors ----
+moves = VectorMoves()
+monitors = VectorMonitors()
+
+# ---- Read data ----
+data <- readContinuousCharacterData(nexus_file)
+n_taxa <- data.ntaxa()
+n_chars <- data.nchar()
+taxa <- data.taxa()
+
+print("  n_taxa:")
+print(n_taxa)
+print("  n_chars:")
+print(n_chars)
+
+# ---- Tree model ----
+topology ~ dnUniformTopology(taxa)
+
+n_branches <- 2 * n_taxa - 3
+for (i in 1:n_branches) {
+    br_lens[i] ~ dnExponential(10.0)
+    moves.append( mvScale(br_lens[i], lambda=0.2, tune=true, weight=1.0) )
+}
+
+psi := treeAssembly(topology, br_lens)
+
+moves.append( mvNNI(topology, weight=10.0) )
+moves.append( mvSPR(topology, weight=5.0) )
+
+# ---- BM rate with gamma dispersion ----
+# alpha_gamma controls the shape of the gamma prior on sigma
+# Small alpha_gamma -> high rate variation (heavy-tailed)
+# Large alpha_gamma -> rates concentrated near the mean
+alpha_gamma ~ dnExponential(1.0)
+moves.append( mvScale(alpha_gamma, lambda=0.5, tune=true, weight=3.0) )
+
+# sigma ~ Gamma(alpha_gamma, alpha_gamma) has mean 1.0 and var 1/alpha_gamma
+sigma ~ dnGamma(shape=alpha_gamma, rate=alpha_gamma)
+moves.append( mvScale(sigma, lambda=0.5, tune=true, weight=3.0) )
+
+# ---- Per-branch rate heterogeneity (uncorrelated relaxed clock) ----
+# Each branch gets its own rate multiplier drawn from a Gamma
+for (i in 1:n_branches) {
+    branch_rate[i] ~ dnGamma(shape=alpha_gamma, rate=alpha_gamma)
+    moves.append( mvScale(branch_rate[i], lambda=0.5, tune=true, weight=1.0) )
+}
+
+# ---- Likelihood ----
+data_rlzn ~ dnPhyloBrownianREML(psi, branchRates=branch_rate, siteRates=sigma, nSites=n_chars)
+data_rlzn.clamp(data)
+
+# ---- Model ----
+my_model = model(psi)
+
+# ---- Monitors ----
+log_fn <- output_dir + "/" + family_id + "_mvBM_gamma.log"
+trees_fn <- output_dir + "/" + family_id + "_mvBM_gamma.trees"
+
+monitors.append( mnModel(filename=log_fn, printgen=50, separator=TAB) )
+monitors.append( mnFile(filename=trees_fn, printgen=50, psi) )
+monitors.append( mnScreen(printgen=500, sigma, alpha_gamma) )
+
+# ---- MCMC ----
+my_mcmc = mcmc(my_model, monitors, moves, nruns=1)
+
+my_mcmc.burnin(generations=5000, tuningInterval=250)
+my_mcmc.run(generations=50000)
+
+# ---- Summary trees ----
+trace = readTreeTrace(trees_fn, treetype="non-clock")
+
+map_fn <- output_dir + "/" + family_id + "_mvBM_gamma_MAP.tre"
+map_tree = mapTree(trace=trace, file=map_fn)
+
+mcc_fn <- output_dir + "/" + family_id + "_mvBM_gamma_MCC.tre"
+mcc_tree = mccTree(trace=trace, file=mcc_fn)
+
+print("mvBM+Gamma inference complete for:")
+print(family_id)
+
+q()

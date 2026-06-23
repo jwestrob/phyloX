@@ -1,0 +1,114 @@
+################################################################################
+#
+# RevBayes: Multivariate Brownian Motion tree inference from continuous
+#           (ESM-2 marginal log-probability) character data
+#
+# Reads a Nexus file with 20D marginals x alignment columns and infers
+# phylogeny under a scalar BM model (independent, same rate per dimension).
+#
+# Arguments (set before sourcing this script):
+#   nexus_file  -- path to continuous character Nexus file
+#   tree_file   -- path to starting/reference tree (Newick)
+#   output_dir  -- path to output directory
+#   family_id   -- family identifier for file naming
+#
+################################################################################
+
+# ---- Read command line arguments ----
+if (!exists("nexus_file")) {
+    print("ERROR: nexus_file not defined. Pass via --args or source a control file.")
+    q()
+}
+if (!exists("output_dir")) {
+    output_dir <- "output"
+}
+if (!exists("family_id")) {
+    family_id <- "unknown"
+}
+
+print("mvBM tree inference")
+print("  nexus_file:")
+print(nexus_file)
+print("  output_dir:")
+print(output_dir)
+print("  family_id:")
+print(family_id)
+
+# ---- Initialize move and monitor vectors ----
+moves = VectorMoves()
+monitors = VectorMonitors()
+
+# ---- Read data ----
+data <- readContinuousCharacterData(nexus_file)
+n_taxa <- data.ntaxa()
+n_chars <- data.nchar()
+taxa <- data.taxa()
+
+print("  n_taxa:")
+print(n_taxa)
+print("  n_chars:")
+print(n_chars)
+
+# ---- Tree model ----
+# Uniform topology prior over unrooted trees
+topology ~ dnUniformTopology(taxa)
+
+# Exponential prior on branch lengths
+n_branches <- 2 * n_taxa - 3
+for (i in 1:n_branches) {
+    br_lens[i] ~ dnExponential(10.0)
+    moves.append( mvScale(br_lens[i], lambda=0.2, tune=true, weight=1.0) )
+}
+
+psi := treeAssembly(topology, br_lens)
+
+# Tree topology moves
+moves.append( mvNNI(topology, weight=10.0) )
+moves.append( mvSPR(topology, weight=5.0) )
+
+# ---- BM rate parameter ----
+# Scalar rate (sigma^2) shared across all dimensions
+sigma ~ dnExponential(1.0)
+moves.append( mvScale(sigma, lambda=0.5, tune=true, weight=3.0) )
+
+# ---- Likelihood ----
+# Each character evolves independently under BM with rate sigma
+# Pass scalar siteRates -- RevBayes broadcasts it to all characters
+data_rlzn ~ dnPhyloBrownianREML(psi, branchRates=1.0, siteRates=sigma, nSites=n_chars)
+data_rlzn.clamp(data)
+
+# ---- Model ----
+my_model = model(psi)
+
+# ---- Monitors ----
+log_fn <- output_dir + "/" + family_id + "_mvBM.log"
+trees_fn <- output_dir + "/" + family_id + "_mvBM.trees"
+
+monitors.append( mnModel(filename=log_fn, printgen=50, separator=TAB) )
+monitors.append( mnFile(filename=trees_fn, printgen=50, psi) )
+monitors.append( mnScreen(printgen=500, sigma) )
+
+# ---- MCMC ----
+my_mcmc = mcmc(my_model, monitors, moves, nruns=1)
+
+# Burnin
+my_mcmc.burnin(generations=5000, tuningInterval=250)
+
+# Run
+my_mcmc.run(generations=50000)
+
+# ---- Summary trees ----
+trace = readTreeTrace(trees_fn, treetype="non-clock")
+
+# MAP tree
+map_fn <- output_dir + "/" + family_id + "_mvBM_MAP.tre"
+map_tree = mapTree(trace=trace, file=map_fn)
+
+# MCC tree (maximum clade credibility)
+mcc_fn <- output_dir + "/" + family_id + "_mvBM_MCC.tre"
+mcc_tree = mccTree(trace=trace, file=mcc_fn)
+
+print("mvBM inference complete for:")
+print(family_id)
+
+q()

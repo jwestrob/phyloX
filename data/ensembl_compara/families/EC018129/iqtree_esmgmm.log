@@ -1,0 +1,99 @@
+IQ-TREE version 3.0.1 for MacOS ARM 64-bit built Jul  9 2025
+Developed by Bui Quang Minh, Thomas Wong, Nhan Ly-Trong, Huaiyan Ren
+Contributed by Lam-Tung Nguyen, Dominik Schrempf, Chris Bielow,
+Olga Chernomor, Michael Woodhams, Diep Thi Hoang, Heiko Schmidt
+
+Host:    Jacobs-MacBook-Pro.local (SSE4.2, 48 GB RAM)
+Command: /Users/jacob/.pyenv/versions/miniconda3-latest/envs/iqtree_env/bin/iqtree3 -s data/ensembl_compara/families/EC018129/mafft_aligned.faa -m LG+ESMG+G4 -B 1000 -T 8 --seed 42 --prefix data/ensembl_compara/families/EC018129/iqtree_esmgmm --redo --mdef data/ensembl_compara/families/EC018129/esm_gmm.nex
+Seed:    42 (Using SPRNG - Scalable Parallel Random Number Generator)
+Time:    Sun Mar 22 18:27:31 2026
+Kernel:  SSE2 - 8 threads (16 CPU cores detected)
+
+Reading alignment file data/ensembl_compara/families/EC018129/mafft_aligned.faa ... Fasta format detected
+Reading fasta file: done in 0.000284195 secs using 90.78% CPU
+Alignment most likely contains protein sequences
+Constructing alignment: done in 0.000816822 secs using 56.44% CPU
+Alignment has 15 sequences with 2102 columns, 1331 distinct patterns
+240 parsimony-informative, 1163 singleton sites, 699 constant sites
+                    Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 3.50475e-05 secs using 134.1% CPU
+   1  ENSGALP00010016070   78.78%    failed      0.00%
+   2  ENSOTSP00005117033   58.14%    failed      0.00%
+   3  ENSFALP00000019645   32.06%    failed      0.00%
+   4  ENSFALP00000011592   39.30%    failed      0.00%
+   5  ENSFALP00000026662   82.92%    failed      0.00%
+   6  ENSFALP00000020019   82.54%    failed      0.00%
+   7  ENSGALP00010000344   75.69%    failed      0.00%
+   8  ENSSMAP00000066370   80.54%    failed      0.00%
+   9  ENSSAUP00010020435   26.40%    failed      0.00%
+  10  ENSGALP00010015914   75.36%    failed      0.00%
+  11  ENSFALP00000009787   36.01%    failed      0.00%
+  12  ENSGALP00010015790   75.93%    failed      0.00%
+  13  ENSGALP00010018122   65.37%    failed      0.00%
+  14  ENSGALP00010016152   82.78%    failed      0.00%
+  15  ENSGALP00010017658   74.74%    failed      0.00%
+WARNING: 11 sequences contain more than 50% gaps/ambiguity
+****  TOTAL                64.44%  15 sequences failed composition chi2 test (p-value<5%; df=19)
+Checking for duplicate sequences: done in 4.81606e-05 secs using 87.21% CPU
+Reading model definition file data/ensembl_compara/families/EC018129/esm_gmm.nex ... 87 models and 241 frequency vectors loaded
+
+Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.001 seconds
+Generating 1000 samples for ultrafast bootstrap (seed: 42)...
+Model LG+ESMG+G4 is alias for LG+FMIX{ESMG1,ESMG2,ESMG3,ESMG4,ESMG5,ESMG6,ESMG7,ESMG8,ESMG9,ESMG10,ESMG11,ESMG12,ESMG13,ESMG14,ESMG15,ESMG16,ESMG17,ESMG18,ESMG19,ESMG20,ESMG21,ESMG22,ESMG23,ESMG24,ESMG25,ESMG26,ESMG27}+G4
+
+NOTE: 343 MB RAM (0 GB) is required!
+Estimate model parameters (epsilon = 0.100)
+1. Initial log-likelihood: -19879.728
+2. Current log-likelihood: -17818.277
+3. Current log-likelihood: -17795.513
+4. Current log-likelihood: -17793.075
+5. Current log-likelihood: -17792.349
+6. Current log-likelihood: -17792.017
+7. Current log-likelihood: -17791.860
+8. Current log-likelihood: -17791.724
+9. Current log-likelihood: -17791.613
+10. Current log-likelihood: -17791.508
+Optimal log-likelihood: -17791.395
+Mixture weights: 0.066 0.043 0.059 0.049 0.086 0.016 0.029 0.020 0.024 0.015 0.024 0.039 0.064 0.021 0.054 0.023 0.062 0.055 0.000 0.058 0.034 0.019 0.002 0.030 0.018 0.071 0.018
+Gamma shape alpha: 1.016
+Parameters optimization took 10 rounds (4.190 sec)
+WARNING: The mixture model might be overfitting because some mixture weights are estimated close to zero
+Wrote distance file to... 
+Computing ML distances based on estimated model parameters...
+Calculating distance matrix: done in 0.00317383 secs using 665.2% CPU
+Computing ML distances took 0.003288 sec (of wall-clock time) 0.021224 sec (of CPU time)
+Setting up auxiliary I and S matrices: done in 7.98702e-05 secs using 103.9% CPU
+Constructing RapidNJ tree: done in 0.000921965 secs using 47.83% CPU
+Computing RapidNJ tree took 0.001058 sec (of wall-clock time) 0.000540 sec (of CPU time)
+Log-likelihood of RapidNJ tree: -17793.083
+--------------------------------------------------------------------
+|             INITIALIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Generating 98 parsimony trees... 0.231 second
+Computing log-likelihood of 98 initial trees ... 11.823 seconds
+Current best score: -17791.395
+
+Do NNI search on 20 best initial trees
+Optimizing NNI: done in 0.917122 secs using 586.2% CPU
+Estimate model parameters (epsilon = 0.100)
+WARNING: The mixture model might be overfitting because some mixture weights are estimated close to zero
+BETTER TREE FOUND at iteration 1: -17787.923
+Optimizing NNI: done in 2.7099 secs using 586.8% CPU
+Estimate model parameters (epsilon = 0.100)
+WARNING: The mixture model might be overfitting because some mixture weights are estimated close to zero
+BETTER TREE FOUND at iteration 2: -17760.275
+Optimizing NNI: done in 2.47642 secs using 583% CPU
+Estimate model parameters (epsilon = 0.100)
+WARNING: The mixture model might be overfitting because some mixture weights are estimated close to zero
+BETTER TREE FOUND at iteration 3: -17754.489
+Optimizing NNI: done in 1.81686 secs using 583.4% CPU
+Optimizing NNI: done in 2.03881 secs using 584.1% CPU
+Optimizing NNI: done in 1.83318 secs using 582.9% CPU
+Optimizing NNI: done in 1.84928 secs using 581.5% CPU
+Optimizing NNI: done in 2.36666 secs using 582.7% CPU
+Optimizing NNI: done in 2.25492 secs using 581.1% CPU
+Optimizing NNI: done in 1.75672 secs using 583% CPU
+Iteration 10 / LogL: -17760.346 / Time: 0h:0m:41s
+Optimizing NNI: done in 2.23495 secs using 583.6% CPU
+Optimizing NNI: done in 3.90847 secs using 583.7% CPU
+Optimizing NNI: done in 1.84136 secs using 578% CPU

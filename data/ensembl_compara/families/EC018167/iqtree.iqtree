@@ -1,0 +1,118 @@
+IQ-TREE 2.4.0 built Mar  8 2025
+
+Input file name: data/ensembl_compara/families/EC018167/mafft_aligned.faa
+Type of analysis: tree reconstruction
+Random seed number: 42
+
+REFERENCES
+----------
+
+To cite IQ-TREE please use:
+
+Bui Quang Minh, Heiko A. Schmidt, Olga Chernomor, Dominik Schrempf,
+Michael D. Woodhams, Arndt von Haeseler, and Robert Lanfear (2020)
+IQ-TREE 2: New models and efficient methods for phylogenetic inference
+in the genomic era. Mol. Biol. Evol., in press.
+https://doi.org/10.1093/molbev/msaa015
+
+SEQUENCE ALIGNMENT
+------------------
+
+Input data: 15 sequences with 871 amino-acid sites
+Number of constant sites: 342 (= 39.2652% of all sites)
+Number of invariant (constant or ambiguous constant) sites: 342 (= 39.2652% of all sites)
+Number of parsimony informative sites: 235
+Number of distinct site patterns: 622
+
+SUBSTITUTION PROCESS
+--------------------
+
+Model of substitution: LG+G4
+
+State frequencies: (model)
+
+Model of rate heterogeneity: Gamma with 4 categories
+Gamma shape alpha: 0.9625
+
+ Category  Relative_rate  Proportion
+  1         0.1294         0.2500
+  2         0.4652         0.2500
+  3         0.9935         0.2500
+  4         2.4119         0.2500
+Relative rates are computed as MEAN of the portion of the Gamma distribution falling in the category.
+
+MAXIMUM LIKELIHOOD TREE
+-----------------------
+
+Log-likelihood of the tree: -8993.0894 (s.e. 228.7544)
+Unconstrained log-likelihood (without tree): -5293.2011
+Number of free parameters (#branches + #model parameters): 28
+Akaike information criterion (AIC) score: 18042.1788
+Corrected Akaike information criterion (AICc) score: 18044.1075
+Bayesian information criterion (BIC) score: 18175.7288
+
+Total tree length (sum of branch lengths): 4.7275
+Sum of internal branch lengths: 0.8544 (18.0741% of tree length)
+
+WARNING: 1 near-zero internal branches (<0.0011) should be treated with caution
+         Such branches are denoted by '**' in the figure below
+
+NOTE: Tree is UNROOTED although outgroup taxon 'ENSACAP00000019423' is drawn at root
+
++------ENSACAP00000019423
+|
+|        +---------------------------------------------------ENSLACP00000010963
+|     +--|
+|     |  |     +------ENSDNOP00000020794
+|     |  |  +--|
+|     |  |  |  |  +--ENSSHAP00000028670
+|     |  |  |  +--|
+|     |  |  |     |  +--ENSVURP00010018548
+|     |  |  |     +--|
+|     |  |  |        +--ENSPCIP00000025596
+|     |  +--|
+|     |     +----------ENSOANP00000046377
+|  +--|
+|  |  |           +--ENSCPBP00000008154
+|  |  |        +**|
+|  |  |        |  +--ENSGEVP00005019597
+|  |  |     +--|
+|  |  |     |  +--ENSPSIP00000012895
+|  |  |  +--|
+|  |  |  |  +--ENSCABP00000010622
+|  |  +--|
+|  |     +------------ENSSCUP00000011260
++--|
+|  +---ENSSPUP00000020809
+|
+|  +--ENSPMRP00000023663
++--|
+   +-----ENSSMRP00000009133
+
+Tree in newick format:
+
+(ENSACAP00000019423:0.2578263931,(((ENSLACP00000010963:1.7845745527,((ENSDNOP00000020794:0.2712059554,(ENSSHAP00000028670:0.0420560137,(ENSVURP00010018548:0.0193103270,ENSPCIP00000025596:0.0365799701):0.0341514104):0.1338001072):0.0946612130,ENSOANP00000046377:0.4056717117):0.1058225816):0.1148133259,((((ENSCPBP00000008154:0.0088197546,ENSGEVP00005019597:0.0157278097):0.0000024065,ENSPSIP00000012895:0.0133625974):0.0388775265,ENSCABP00000010622:0.1212361173):0.0317655928,ENSSCUP00000011260:0.4626683118):0.1102678550):0.0815741395,ENSSPUP00000020809:0.1601246316):0.0610152914,(ENSPMRP00000023663:0.0673462733,ENSSMRP00000009133:0.2064998038):0.0476956590);
+
+ALISIM COMMAND
+--------------
+To simulate an alignment of the same length as the original alignment, using the tree and model parameters estimated from this analysis, you can use the following command:
+
+--alisim simulated_MSA -t data/ensembl_compara/families/EC018167/iqtree.treefile -m "LG+G4{0.96249}" --length 871
+
+To mimic the alignment used to produce this analysis, i.e. simulate an alignment of the same length as the original alignment, using the tree and model parameters estimated from this analysis *and* copying the same gap positions as the original alignment, you can use the following command:
+
+iqtree -s data/ensembl_compara/families/EC018167/mafft_aligned.faa --alisim mimicked_MSA
+
+To simulate any number of alignments in either of the two commandlines above, use the --num-alignments options, for example mimic 100 alignments you would use the command line:
+
+iqtree -s data/ensembl_compara/families/EC018167/mafft_aligned.faa --alisim mimicked_MSA --num-alignments 100
+
+For more information on using AliSim, please visit: www.iqtree.org/doc/AliSim
+
+TIME STAMP
+----------
+
+Date and time: Tue Mar 17 01:10:34 2026
+Total CPU time used: 16.5789 seconds (0h:0m:16s)
+Total wall-clock time used: 16.6069 seconds (0h:0m:16s)
+

@@ -1,0 +1,240 @@
+IQ-TREE version 3.0.1 for MacOS ARM 64-bit built Jul  9 2025
+Developed by Bui Quang Minh, Thomas Wong, Nhan Ly-Trong, Huaiyan Ren
+Contributed by Lam-Tung Nguyen, Dominik Schrempf, Chris Bielow,
+Olga Chernomor, Michael Woodhams, Diep Thi Hoang, Heiko Schmidt
+
+Host:    Jacobs-MacBook-Pro.local (SSE4.2, 48 GB RAM)
+Command: /Users/jacob/.pyenv/versions/miniconda3-latest/envs/iqtree_env/bin/iqtree3 -s data/ensembl_compara/families/EC025751/mafft_aligned.faa -m LG+ESM20+G4 -B 1000 -T 8 --seed 42 --prefix data/ensembl_compara/families/EC025751/iqtree_esm20 --redo --mdef data/ensembl_compara/esm_mixture.nex
+Seed:    42 (Using SPRNG - Scalable Parallel Random Number Generator)
+Time:    Wed Mar 18 07:28:18 2026
+Kernel:  SSE2 - 8 threads (16 CPU cores detected)
+
+Reading alignment file data/ensembl_compara/families/EC025751/mafft_aligned.faa ... Fasta format detected
+Reading fasta file: done in 7.39098e-05 secs using 87.95% CPU
+Alignment most likely contains protein sequences
+Constructing alignment: done in 0.000158072 secs using 61.36% CPU
+Alignment has 18 sequences with 376 columns, 362 distinct patterns
+184 parsimony-informative, 115 singleton sites, 77 constant sites
+                    Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 1.90735e-05 secs using 89.13% CPU
+   1  ENSCMIP00000033382   23.40%    passed     46.76%
+   2  ENSPTXP00000013309   49.47%    passed     48.45%
+   3  ENSLACP00000003511   51.06%    passed     94.45%
+   4  ENSMGAP00000021960   32.18%    passed     96.91%
+   5  ENSCPBP00000019140   35.37%    passed     97.64%
+   6  ENSACAP00000036919   38.83%    passed     83.58%
+   7  ENSCARP00000130494   41.22%    passed     93.53%
+   8  ENSCABP00000004049   42.55%    passed     33.22%
+   9  ENSSCUP00000011370   42.02%    passed     99.87%
+  10  ENSLOCP00000003621   42.29%    passed     66.74%
+  11  ENSGEVP00005000207   58.24%    passed     62.60%
+  12  ENSCPRP00005005535   38.56%    passed     80.53%
+  13  ENSCCRP00000064509   41.49%    passed     99.42%
+  14  ENSSFOP00015041112   37.23%    passed     25.27%
+  15  ENSCCRP00000174438   40.96%    passed     84.39%
+  16  ENSNSUP00000013703   50.27%    failed      1.40%
+  17  ENSCJPP00005021834   36.97%    passed     51.21%
+  18  ENSSHBP00005002840   71.54%    passed     66.19%
+WARNING: 4 sequences contain more than 50% gaps/ambiguity
+****  TOTAL                42.98%  1 sequences failed composition chi2 test (p-value<5%; df=19)
+Checking for duplicate sequences: done in 2.90871e-05 secs using 79.07% CPU
+Reading model definition file data/ensembl_compara/esm_mixture.nex ... 87 models and 234 frequency vectors loaded
+
+Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.000 seconds
+Generating 1000 samples for ultrafast bootstrap (seed: 42)...
+Model LG+ESM20+G4 is alias for LG+FMIX{ESM201,ESM202,ESM203,ESM204,ESM205,ESM206,ESM207,ESM208,ESM209,ESM2010,ESM2011,ESM2012,ESM2013,ESM2014,ESM2015,ESM2016,ESM2017,ESM2018,ESM2019,ESM2020}+G4
+
+NOTE: 86 MB RAM (0 GB) is required!
+Estimate model parameters (epsilon = 0.100)
+1. Initial log-likelihood: -6967.446
+2. Current log-likelihood: -6410.781
+3. Current log-likelihood: -6397.658
+4. Current log-likelihood: -6395.893
+5. Current log-likelihood: -6395.485
+Optimal log-likelihood: -6395.358
+Mixture weights: 0.010 0.000 0.009 0.064 0.032 0.002 0.000 0.031 0.019 0.015 0.000 0.000 0.006 0.005 0.021 0.013 0.000 0.757 0.003 0.014
+Gamma shape alpha: 1.039
+Parameters optimization took 5 rounds (0.879 sec)
+WARNING: The mixture model might be overfitting because some mixture weights are estimated close to zero
+Wrote distance file to... 
+Computing ML distances based on estimated model parameters...
+Calculating distance matrix: done in 0.00498295 secs using 613.7% CPU
+Computing ML distances took 0.005078 sec (of wall-clock time) 0.030643 sec (of CPU time)
+Setting up auxiliary I and S matrices: done in 9.799e-05 secs using 89.81% CPU
+Constructing RapidNJ tree: done in 0.00087285 secs using 48.46% CPU
+Computing RapidNJ tree took 0.001000 sec (of wall-clock time) 0.000525 sec (of CPU time)
+Log-likelihood of RapidNJ tree: -6414.216
+--------------------------------------------------------------------
+|             INITIALIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Generating 98 parsimony trees... 0.055 second
+Computing log-likelihood of 98 initial trees ... 3.492 seconds
+Current best score: -6395.358
+
+Do NNI search on 20 best initial trees
+Optimizing NNI: done in 0.303794 secs using 448.2% CPU
+Estimate model parameters (epsilon = 0.100)
+WARNING: The mixture model might be overfitting because some mixture weights are estimated close to zero
+BETTER TREE FOUND at iteration 1: -6390.771
+Optimizing NNI: done in 0.513969 secs using 450.8% CPU
+Optimizing NNI: done in 0.372576 secs using 445.8% CPU
+Optimizing NNI: done in 0.533063 secs using 446.4% CPU
+Optimizing NNI: done in 0.361441 secs using 447.1% CPU
+Optimizing NNI: done in 0.383902 secs using 446% CPU
+Optimizing NNI: done in 0.548592 secs using 446.2% CPU
+Optimizing NNI: done in 0.54991 secs using 448.2% CPU
+Optimizing NNI: done in 0.438761 secs using 445.8% CPU
+Optimizing NNI: done in 0.525046 secs using 445.4% CPU
+Iteration 10 / LogL: -6391.168 / Time: 0h:0m:9s
+Optimizing NNI: done in 0.542595 secs using 447.6% CPU
+Optimizing NNI: done in 0.524353 secs using 447.7% CPU
+Optimizing NNI: done in 0.55959 secs using 445.2% CPU
+Optimizing NNI: done in 0.577299 secs using 449.7% CPU
+Optimizing NNI: done in 0.443859 secs using 444.6% CPU
+Optimizing NNI: done in 0.428847 secs using 447.5% CPU
+Optimizing NNI: done in 0.586863 secs using 449.2% CPU
+Optimizing NNI: done in 0.54097 secs using 448.7% CPU
+Optimizing NNI: done in 0.534444 secs using 448.7% CPU
+Optimizing NNI: done in 0.745868 secs using 449.4% CPU
+Iteration 20 / LogL: -6390.804 / Time: 0h:0m:15s
+Finish initializing candidate tree set (1)
+Current best tree score: -6390.771 / CPU time: 13.878
+Number of iterations: 20
+--------------------------------------------------------------------
+|               OPTIMIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Optimizing NNI: done in 0.580238 secs using 448.1% CPU
+Optimizing NNI: done in 0.432808 secs using 449.4% CPU
+Optimizing NNI: done in 0.558678 secs using 448.9% CPU
+Optimizing NNI: done in 0.377787 secs using 449.7% CPU
+Optimizing NNI: done in 0.512173 secs using 450.1% CPU
+Optimizing NNI: done in 0.539104 secs using 445.8% CPU
+Optimizing NNI: done in 0.581603 secs using 450.5% CPU
+Optimizing NNI: done in 0.530301 secs using 447.6% CPU
+Optimizing NNI: done in 0.38964 secs using 451.7% CPU
+Optimizing NNI: done in 0.442967 secs using 449.4% CPU
+Iteration 30 / LogL: -6429.026 / Time: 0h:0m:20s (0h:0m:49s left)
+Optimizing NNI: done in 0.374559 secs using 449.9% CPU
+Optimizing NNI: done in 0.667393 secs using 449.8% CPU
+Optimizing NNI: done in 0.47738 secs using 447.3% CPU
+Optimizing NNI: done in 1.01764 secs using 454.6% CPU
+Optimizing NNI: done in 0.58022 secs using 451.1% CPU
+Optimizing NNI: done in 0.427759 secs using 448.4% CPU
+Optimizing NNI: done in 0.693814 secs using 448% CPU
+Optimizing NNI: done in 0.720679 secs using 447.4% CPU
+Optimizing NNI: done in 0.306244 secs using 450% CPU
+Optimizing NNI: done in 0.492313 secs using 445.3% CPU
+Iteration 40 / LogL: -6392.158 / Time: 0h:0m:25s (0h:0m:40s left)
+Optimizing NNI: done in 0.622601 secs using 450.2% CPU
+Optimizing NNI: done in 0.262349 secs using 451.3% CPU
+Optimizing NNI: done in 0.84037 secs using 453.6% CPU
+Optimizing NNI: done in 0.537398 secs using 451.2% CPU
+Optimizing NNI: done in 0.720504 secs using 439.5% CPU
+Optimizing NNI: done in 0.629402 secs using 450.8% CPU
+Optimizing NNI: done in 0.442109 secs using 447.1% CPU
+Optimizing NNI: done in 0.405561 secs using 448.5% CPU
+Optimizing NNI: done in 0.586655 secs using 449% CPU
+Optimizing NNI: done in 0.53368 secs using 453.5% CPU
+Iteration 50 / LogL: -6428.614 / Time: 0h:0m:31s (0h:0m:32s left)
+Log-likelihood cutoff on original alignment: -6415.891
+Optimizing NNI: done in 0.498777 secs using 444.3% CPU
+Optimizing NNI: done in 0.639006 secs using 451.1% CPU
+Optimizing NNI: done in 0.593689 secs using 450.4% CPU
+Optimizing NNI: done in 0.409469 secs using 449.9% CPU
+Optimizing NNI: done in 0.526761 secs using 457.1% CPU
+Optimizing NNI: done in 0.383631 secs using 451.5% CPU
+Optimizing NNI: done in 0.653485 secs using 453.6% CPU
+Optimizing NNI: done in 0.59331 secs using 448.7% CPU
+Optimizing NNI: done in 0.705137 secs using 452.4% CPU
+Optimizing NNI: done in 0.440749 secs using 446.7% CPU
+Iteration 60 / LogL: -6391.111 / Time: 0h:0m:37s (0h:0m:25s left)
+Optimizing NNI: done in 0.444467 secs using 450.1% CPU
+Optimizing NNI: done in 0.618029 secs using 448.6% CPU
+Optimizing NNI: done in 0.555988 secs using 448.3% CPU
+Optimizing NNI: done in 0.420611 secs using 450.8% CPU
+Optimizing NNI: done in 0.692632 secs using 454.2% CPU
+Optimizing NNI: done in 0.652545 secs using 447% CPU
+Optimizing NNI: done in 0.604596 secs using 454.6% CPU
+Optimizing NNI: done in 0.862806 secs using 449.5% CPU
+Optimizing NNI: done in 0.292577 secs using 446% CPU
+Optimizing NNI: done in 0.404321 secs using 447.7% CPU
+Iteration 70 / LogL: -6391.027 / Time: 0h:0m:42s (0h:0m:19s left)
+Optimizing NNI: done in 0.503709 secs using 447.2% CPU
+Optimizing NNI: done in 0.627938 secs using 450% CPU
+Optimizing NNI: done in 0.657515 secs using 449.7% CPU
+Optimizing NNI: done in 0.500994 secs using 449.9% CPU
+Optimizing NNI: done in 0.751053 secs using 453.5% CPU
+Optimizing NNI: done in 0.579577 secs using 448.6% CPU
+Optimizing NNI: done in 0.507708 secs using 454.6% CPU
+Optimizing NNI: done in 0.637086 secs using 453.1% CPU
+Optimizing NNI: done in 0.457647 secs using 448.8% CPU
+Optimizing NNI: done in 0.611218 secs using 447.8% CPU
+Iteration 80 / LogL: -6390.849 / Time: 0h:0m:48s (0h:0m:12s left)
+Optimizing NNI: done in 0.654561 secs using 449.4% CPU
+Optimizing NNI: done in 0.481751 secs using 449.6% CPU
+Optimizing NNI: done in 0.539244 secs using 449% CPU
+Optimizing NNI: done in 0.5805 secs using 450.8% CPU
+Optimizing NNI: done in 0.53941 secs using 452% CPU
+Optimizing NNI: done in 0.539007 secs using 448.6% CPU
+Optimizing NNI: done in 0.707995 secs using 451.4% CPU
+Optimizing NNI: done in 0.554287 secs using 450.7% CPU
+Optimizing NNI: done in 0.549571 secs using 453.4% CPU
+Optimizing NNI: done in 0.47488 secs using 447.6% CPU
+Iteration 90 / LogL: -6391.794 / Time: 0h:0m:54s (0h:0m:6s left)
+Optimizing NNI: done in 0.444217 secs using 446.5% CPU
+Optimizing NNI: done in 0.457368 secs using 444.8% CPU
+Optimizing NNI: done in 0.36827 secs using 445.8% CPU
+Optimizing NNI: done in 0.589212 secs using 455.1% CPU
+Optimizing NNI: done in 0.469745 secs using 444.6% CPU
+Optimizing NNI: done in 0.684568 secs using 451.3% CPU
+Optimizing NNI: done in 0.768997 secs using 452.9% CPU
+Optimizing NNI: done in 0.465101 secs using 447.1% CPU
+Optimizing NNI: done in 0.575491 secs using 449.4% CPU
+Optimizing NNI: done in 0.297172 secs using 446.2% CPU
+Iteration 100 / LogL: -6391.196 / Time: 0h:0m:59s (0h:0m:0s left)
+Log-likelihood cutoff on original alignment: -6415.891
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 1.000
+Optimizing NNI: done in 0.759799 secs using 452.1% CPU
+Optimizing NNI: done in 0.504568 secs using 450.6% CPU
+TREE SEARCH COMPLETED AFTER 102 ITERATIONS / Time: 0h:1m:0s
+
+--------------------------------------------------------------------
+|                    FINALIZING TREE SEARCH                        |
+--------------------------------------------------------------------
+Performs final model parameters optimization
+Estimate model parameters (epsilon = 0.010)
+1. Initial log-likelihood: -6390.771
+Optimal log-likelihood: -6390.763
+Mixture weights: 0.009 0.000 0.008 0.064 0.032 0.001 0.000 0.032 0.018 0.014 0.000 0.000 0.005 0.006 0.016 0.012 0.000 0.768 0.002 0.014
+Gamma shape alpha: 1.052
+Parameters optimization took 1 rounds (0.105 sec)
+WARNING: The mixture model might be overfitting because some mixture weights are estimated close to zero
+BEST SCORE FOUND : -6390.763
+Creating bootstrap support values...
+Split supports printed to NEXUS file data/ensembl_compara/families/EC025751/iqtree_esm20.splits.nex
+Total tree length: 16.832
+
+Total number of iterations: 102
+CPU time used for tree search: 267.721 sec (0h:4m:27s)
+Wall-clock time used for tree search: 59.546 sec (0h:0m:59s)
+Total CPU time used: 274.154 sec (0h:4m:34s)
+Total wall-clock time used: 60.801 sec (0h:1m:0s)
+
+Computing bootstrap consensus tree...
+Reading input file data/ensembl_compara/families/EC025751/iqtree_esm20.splits.nex...
+18 taxa and 87 splits.
+Consensus tree written to data/ensembl_compara/families/EC025751/iqtree_esm20.contree
+Reading input trees file data/ensembl_compara/families/EC025751/iqtree_esm20.contree
+Log-likelihood of consensus tree: -6390.763
+
+Analysis results written to: 
+  IQ-TREE report:                data/ensembl_compara/families/EC025751/iqtree_esm20.iqtree
+  Maximum-likelihood tree:       data/ensembl_compara/families/EC025751/iqtree_esm20.treefile
+  Likelihood distances:          data/ensembl_compara/families/EC025751/iqtree_esm20.mldist
+
+Ultrafast bootstrap approximation results written to:
+  Split support values:          data/ensembl_compara/families/EC025751/iqtree_esm20.splits.nex
+  Consensus tree:                data/ensembl_compara/families/EC025751/iqtree_esm20.contree
+  Screen log file:               data/ensembl_compara/families/EC025751/iqtree_esm20.log
+
+Date and Time: Wed Mar 18 07:29:19 2026

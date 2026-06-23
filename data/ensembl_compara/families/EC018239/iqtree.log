@@ -1,0 +1,113 @@
+IQ-TREE multicore version 2.4.0 for MacOS ARM 64-bit built Mar  8 2025
+Developed by Bui Quang Minh, Nguyen Lam Tung, Olga Chernomor, Heiko Schmidt,
+Dominik Schrempf, Michael Woodhams, Ly Trong Nhan, Thomas Wong
+
+Host:    Jacobs-MacBook-Pro.local (SSE4.2, 48 GB RAM)
+Command: /Users/jacob/Downloads/iqtree/iqtree-2.4.0-macOS-arm/bin/iqtree2 -s data/ensembl_compara/families/EC018239/mafft_aligned.faa -m LG+G4 -T 1 --prefix data/ensembl_compara/families/EC018239/iqtree --seed 42 --redo
+Seed:    42 (Using SPRNG - Scalable Parallel Random Number Generator)
+Time:    Tue Mar 17 01:12:51 2026
+Kernel:  SSE2 - 1 threads (16 CPU cores detected)
+
+HINT: Use -nt option to specify number of threads because your CPU has 16 cores!
+HINT: -nt AUTO will automatically determine the best number of threads to use.
+
+Reading alignment file data/ensembl_compara/families/EC018239/mafft_aligned.faa ... Fasta format detected
+Reading fasta file: done in 4.22001e-05 secs using 82.94% CPU
+Alignment most likely contains protein sequences
+Alignment has 14 sequences with 212 columns, 140 distinct patterns
+22 parsimony-informative, 57 singleton sites, 133 constant sites
+                    Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 6.91414e-06 secs using 86.78% CPU
+   1  ENSMMUP00000016925    9.43%    passed    100.00%
+   2  ENSPTRP00000041281    7.55%    passed    100.00%
+   3  ENSTTRP00000011645    8.96%    passed     94.92%
+   4  ENSMLEP00000015000   22.17%    passed    100.00%
+   5  ENSNLEP00000027528    8.49%    passed     99.99%
+   6  ENSRROP00000040267   15.09%    passed    100.00%
+   7  ENSMNEP00000030579   16.51%    passed    100.00%
+   8  ENSPANP00000016369    9.43%    passed    100.00%
+   9  ENSGGOP00000039936    7.55%    passed     99.97%
+  10  ENSRBIP00000015285   15.09%    passed    100.00%
+  11  ENSMFAP00000024767    9.43%    passed    100.00%
+  12  ENSPPAP00000000864    7.55%    passed    100.00%
+  13  ENSCATP00000007215   15.09%    passed    100.00%
+  14  ENSANAP00000016768   22.64%    passed     28.51%
+****  TOTAL                12.50%  0 sequences failed composition chi2 test (p-value<5%; df=19)
+NOTE: ENSPPAP00000000864 is identical to ENSPTRP00000041281 but kept for subsequent analysis
+
+Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.000 seconds
+
+NOTE: 1 MB RAM (0 GB) is required!
+Estimate model parameters (epsilon = 0.100)
+1. Initial log-likelihood: -1370.565
+2. Current log-likelihood: -1351.077
+3. Current log-likelihood: -1350.776
+Optimal log-likelihood: -1350.771
+Gamma shape alpha: 0.545
+Parameters optimization took 3 rounds (0.034 sec)
+Wrote distance file to... 
+Computing ML distances based on estimated model parameters...
+Calculating distance matrix: done in 0.015743 secs using 99.85% CPU
+Computing ML distances took 0.015775 sec (of wall-clock time) 0.015739 sec (of CPU time)
+Setting up auxiliary I and S matrices: done in 1.09673e-05 secs using 82.06% CPU
+Computing RapidNJ tree took 0.000043 sec (of wall-clock time) 0.000040 sec (of CPU time)
+Log-likelihood of RapidNJ tree: -1353.497
+--------------------------------------------------------------------
+|             INITIALIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Generating 98 parsimony trees... 0.024 second
+Computing log-likelihood of 98 initial trees ... 0.197 seconds
+Current best score: -1350.771
+
+Do NNI search on 20 best initial trees
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 1: -1350.770
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 2: -1350.186
+BETTER TREE FOUND at iteration 4: -1350.185
+Iteration 10 / LogL: -1350.186 / Time: 0h:0m:0s
+Iteration 20 / LogL: -1350.186 / Time: 0h:0m:0s
+Finish initializing candidate tree set (4)
+Current best tree score: -1350.185 / CPU time: 0.847
+Number of iterations: 20
+--------------------------------------------------------------------
+|               OPTIMIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+UPDATE BEST LOG-LIKELIHOOD: -1350.185
+Iteration 30 / LogL: -1350.186 / Time: 0h:0m:1s (0h:0m:3s left)
+Iteration 40 / LogL: -1350.192 / Time: 0h:0m:1s (0h:0m:2s left)
+Iteration 50 / LogL: -1350.752 / Time: 0h:0m:1s (0h:0m:2s left)
+Iteration 60 / LogL: -1350.752 / Time: 0h:0m:2s (0h:0m:1s left)
+UPDATE BEST LOG-LIKELIHOOD: -1350.185
+Iteration 70 / LogL: -1350.185 / Time: 0h:0m:2s (0h:0m:1s left)
+Iteration 80 / LogL: -1350.752 / Time: 0h:0m:2s (0h:0m:0s left)
+Iteration 90 / LogL: -1350.185 / Time: 0h:0m:3s (0h:0m:0s left)
+UPDATE BEST LOG-LIKELIHOOD: -1350.185
+Iteration 100 / LogL: -1350.186 / Time: 0h:0m:3s (0h:0m:0s left)
+TREE SEARCH COMPLETED AFTER 105 ITERATIONS / Time: 0h:0m:3s
+
+--------------------------------------------------------------------
+|                    FINALIZING TREE SEARCH                        |
+--------------------------------------------------------------------
+Performs final model parameters optimization
+Estimate model parameters (epsilon = 0.010)
+1. Initial log-likelihood: -1350.185
+Optimal log-likelihood: -1350.185
+Gamma shape alpha: 0.535
+Parameters optimization took 1 rounds (0.006 sec)
+BEST SCORE FOUND : -1350.185
+Total tree length: 0.969
+
+Total number of iterations: 105
+CPU time used for tree search: 3.666 sec (0h:0m:3s)
+Wall-clock time used for tree search: 3.684 sec (0h:0m:3s)
+Total CPU time used: 3.732 sec (0h:0m:3s)
+Total wall-clock time used: 3.750 sec (0h:0m:3s)
+
+Analysis results written to: 
+  IQ-TREE report:                data/ensembl_compara/families/EC018239/iqtree.iqtree
+  Maximum-likelihood tree:       data/ensembl_compara/families/EC018239/iqtree.treefile
+  Likelihood distances:          data/ensembl_compara/families/EC018239/iqtree.mldist
+  Screen log file:               data/ensembl_compara/families/EC018239/iqtree.log
+
+Date and Time: Tue Mar 17 01:12:55 2026

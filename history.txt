@@ -1,0 +1,100 @@
+
+site_rates := fnDiscretizeGamma(shape=alpha_gamma, rate=alpha_gamma, numCats=4)
+
+# Multiply sigma into each rate category
+for (i in 1:4) {
+    scaled_rates[i] := sigma * site_rates[i]
+}
+
+data_rlzn ~ dnPhyloBrownianREML(psi, branchRates=1.0, siteRates=scaled_rates, nSites=n_chars)
+data_rlzn.clamp(data)
+
+my_model = model(psi)
+monitors.append( mnScreen(printgen=25, sigma, alpha_gamma) )
+my_mcmc = mcmc(my_model, monitors, moves, nruns=1)
+my_mcmc.run(generations=100)
+print("BM+Gamma-integrated OK!")
+q()
+
+alpha_gamma <- 1.0
+site_rates := fnDiscretizeGamma(shape=alpha_gamma, rate=alpha_gamma, numCats=4)
+print(site_rates)
+print(site_rates.size())
+q()
+
+moves = VectorMoves()
+monitors = VectorMonitors()
+
+nexus_file <- "/Users/jacob/Documents/Sandbox/phyloX/data/ensembl_compara/families/EC018179/revbayes/EC018179_marginals.nex"
+data <- readContinuousCharacterData(nexus_file)
+n_taxa <- data.ntaxa()
+n_chars <- data.nchar()
+taxa <- data.taxa()
+
+topology ~ dnUniformTopology(taxa)
+n_branches <- 2 * n_taxa - 3
+for (i in 1:n_branches) {
+    br_lens[i] ~ dnExponential(10.0)
+    moves.append( mvScale(br_lens[i], lambda=0.2, tune=true, weight=1.0) )
+}
+psi := treeAssembly(topology, br_lens)
+moves.append( mvNNI(topology, weight=10.0) )
+moves.append( mvSPR(topology, weight=5.0) )
+
+alpha_gamma ~ dnExponential(1.0)
+moves.append( mvScale(alpha_gamma, lambda=0.5, tune=true, weight=3.0) )
+sigma ~ dnGamma(shape=alpha_gamma, rate=alpha_gamma)
+moves.append( mvScale(sigma, lambda=0.5, tune=true, weight=3.0) )
+
+for (i in 1:n_branches) {
+    branch_rate[i] ~ dnGamma(shape=alpha_gamma, rate=alpha_gamma)
+    moves.append( mvScale(branch_rate[i], lambda=0.5, tune=true, weight=1.0) )
+}
+
+data_rlzn ~ dnPhyloBrownianREML(psi, branchRates=branch_rate, siteRates=sigma, nSites=n_chars)
+data_rlzn.clamp(data)
+
+my_model = model(psi)
+monitors.append( mnScreen(printgen=25, sigma, alpha_gamma) )
+my_mcmc = mcmc(my_model, monitors, moves, nruns=1)
+my_mcmc.run(generations=100)
+print("BM+Gamma (relaxed) OK!")
+q()
+
+moves = VectorMoves()
+monitors = VectorMonitors()
+nexus_file <- "/Users/jacob/Documents/Sandbox/phyloX/data/ensembl_compara/families/EC018179/revbayes/EC018179_marginals.nex"
+data <- readContinuousCharacterData(nexus_file)
+n_taxa <- data.ntaxa()
+n_chars <- data.nchar()
+taxa <- data.taxa()
+topology ~ dnUniformTopology(taxa)
+n_branches <- 2 * n_taxa - 3
+for (i in 1:n_branches) {
+    br_lens[i] ~ dnExponential(10.0)
+    moves.append( mvScale(br_lens[i], lambda=0.2, tune=true, weight=1.0) )
+}
+psi := treeAssembly(topology, br_lens)
+moves.append( mvNNI(topology, weight=10.0) )
+moves.append( mvSPR(topology, weight=5.0) )
+sigma ~ dnExponential(1.0)
+moves.append( mvScale(sigma, lambda=0.5, tune=true, weight=3.0) )
+data_rlzn ~ dnPhyloBrownianREML(psi, branchRates=1.0, siteRates=sigma, nSites=n_chars)
+data_rlzn.clamp(data)
+my_model = model(psi)
+monitors.append( mnModel(filename="/Users/jacob/Documents/Sandbox/phyloX/data/ensembl_compara/families/EC018179/revbayes/EC018179_mvBM.log", printgen=50, separator=TAB) )
+monitors.append( mnFile(filename="/Users/jacob/Documents/Sandbox/phyloX/data/ensembl_compara/families/EC018179/revbayes/EC018179_mvBM.trees", printgen=50, psi) )
+monitors.append( mnScreen(printgen=200, sigma) )
+my_mcmc = mcmc(my_model, monitors, moves, nruns=1)
+my_mcmc.burnin(generations=200, tuningInterval=100)
+my_mcmc.run(generations=500)
+trace = readTreeTrace("/Users/jacob/Documents/Sandbox/phyloX/data/ensembl_compara/families/EC018179/revbayes/EC018179_mvBM.trees", treetype="non-clock")
+map_tree = mapTree(trace=trace, file="/Users/jacob/Documents/Sandbox/phyloX/data/ensembl_compara/families/EC018179/revbayes/EC018179_mvBM_MAP.tre")
+mcc_tree = mccTree(trace=trace, file="/Users/jacob/Documents/Sandbox/phyloX/data/ensembl_compara/families/EC018179/revbayes/EC018179_mvBM_MCC.tre")
+q()
+
+nexus_file <- "data/ensembl_compara/families/EC018179/revbayes/EC018179_marginals.nex"
+tree_file <- "data/ensembl_compara/families/EC018179/revbayes/EC018179_tree.nwk"
+output_dir <- "data/ensembl_compara/families/EC018179/revbayes"
+family_id <- "EC018179"
+source("scripts/revbayes/mvBM_tree_inference.Rev")

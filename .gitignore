@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# --- Large binary data: port to biotite via rsync, NEVER via git ---
+# Per-residue pLM embeddings (~20.8 GB) and any saved arrays/tensors
+*.npz
+*.npy
+*.pt
+*.pth
+*.h5
+# Pickled datasets (e.g. goldtrees/raw/treefam/treefam.pkl, 312 MB)
+*.pkl
+# Ensembl Compara source archives (~1 GB; rsync separately, see PORTING below)
+data/ensembl_compara/protein_seqs.fasta.gz
+data/ensembl_compara/protein_seqs.emf.gz
+data/ensembl_compara/protein_trees.emf.gz
+# IQ-TREE regenerable checkpoint blobs (the .treefile / .iqtree results stay tracked)
+*.ckp.gz
+# Embedding output dirs (regenerable on biotite GPU)
+data/perresidue_650m/
